@@ -1,0 +1,33 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.Collections.ObjectModel;
+using System.Linq;
+using Microsoft.EntityFrameworkCore;
+using P4.Models;
+using P4.Data;
+
+namespace P4.ViewModels
+{
+    public partial class ZamowieniaViewModel : ObservableObject
+    {
+        [ObservableProperty]
+        private ObservableCollection<Zamowienie> _listaZamowien = new();
+
+        public ZamowieniaViewModel()
+        {
+            LadujZamowienia();
+        }
+
+        private void LadujZamowienia()
+        {
+            using (var db = new AppDbContext())
+            {
+                var zamowieniaZBazy = db.Zamowienia
+                    .Include(z => z.Klient)
+                    .Include(z => z.Pracownik)
+                    .ToList();
+
+                ListaZamowien = new ObservableCollection<Zamowienie>(zamowieniaZBazy);
+            }
+        }
+    }
+}

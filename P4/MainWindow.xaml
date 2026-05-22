@@ -4,9 +4,39 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:P4"
+        xmlns:views="clr-namespace:P4.Views"
+        xmlns:viewmodels="clr-namespace:P4.ViewModels"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="{Binding TytulOkna}" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
+    
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type viewmodels:DashboardViewModel}">
+            <views:DashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:ZamowieniaViewModel}">
+            <views:ZamowieniaView />
+        </DataTemplate>
+    </Window.Resources>
+    
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
+        <StackPanel Grid.Column="0" Background="#2C3E50">
+            <TextBlock Text="MENU" Foreground="White" FontSize="20" FontWeight="Bold" Margin="15" HorizontalAlignment="Center"/>
+            <Separator Background="Gray" Margin="10,0,10,20"/>
+
+            <Button Content="Dashboard" Command="{Binding OtworzDashboardCommand}" Margin="10,5" Height="40" FontSize="14"/>
+            <Button Content="Zamówienia" Command="{Binding OtworzZamowieniaCommand}" Margin="10,5" Height="40" FontSize="14"/>
+            <Button Content="Klienci" Margin="10,5" Height="40" FontSize="14"/>
+            <Button Content="Produkty" Margin="10,5" Height="40" FontSize="14"/>
+        </StackPanel>
+
+        <Grid Grid.Column="1" Background="#ECF0F1">
+            <ContentControl Content="{Binding AktualnyWidok}" />
+        </Grid>
     </Grid>
 </Window>

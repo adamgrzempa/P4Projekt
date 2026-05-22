@@ -1,0 +1,29 @@
+﻿<UserControl x:Class="P4.Views.ZamowieniaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Zarządzanie Zamówieniami" FontSize="24" FontWeight="Bold" Margin="0,0,0,20" Foreground="#2C3E50"/>
+
+        <DataGrid Grid.Row="1" ItemsSource="{Binding ListaZamowien}" 
+                  AutoGenerateColumns="False" IsReadOnly="True" 
+                  HeadersVisibility="Column" Background="White"
+                  RowHeight="30" FontSize="14">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Nr" Binding="{Binding ZamowienieID}" Width="50" />
+                <DataGridTextColumn Header="Data Złożenia" Binding="{Binding DataZlozenia, StringFormat=dd.MM.yyyy}" Width="120" />
+                <DataGridTextColumn Header="Klient" Binding="{Binding Klient.Nazwa}" Width="*" />
+                <DataGridTextColumn Header="Pracownik" Binding="{Binding Pracownik.Nazwisko}" Width="150" />
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120" />
+                <DataGridTextColumn Header="Wartość" Binding="{Binding WartoscCalkowita, StringFormat=c}" Width="120" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
