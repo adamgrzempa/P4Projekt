@@ -71,6 +71,18 @@ namespace P4.Migrations
                     b.HasKey("KategoriaID");
 
                     b.ToTable("Kategorie");
+
+                    b.HasData(
+                        new
+                        {
+                            KategoriaID = 1,
+                            NazwaKategorii = "Elektronika"
+                        },
+                        new
+                        {
+                            KategoriaID = 2,
+                            NazwaKategorii = "Akcesoria Biurowe"
+                        });
                 });
 
             modelBuilder.Entity("P4.Models.Klient", b =>
@@ -158,22 +170,17 @@ namespace P4.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("SKUID")
-                        .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<decimal>("CenaSprzedazy")
-                        .HasColumnType("decimal(10,2)");
+                    b.Property<decimal>("CenaJednostkowa")
+                        .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("IloscSprzedana")
+                    b.Property<int>("Ilosc")
                         .HasColumnType("int");
-
-                    b.Property<string>("ProduktSKUID")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("ZamowienieID", "SKUID");
 
-                    b.HasIndex("ProduktSKUID");
+                    b.HasIndex("SKUID");
 
                     b.ToTable("PozycjeZamowienia");
                 });
@@ -259,6 +266,35 @@ namespace P4.Migrations
                     b.HasIndex("KategoriaID");
 
                     b.ToTable("Produkty");
+
+                    b.HasData(
+                        new
+                        {
+                            SKUID = "LAP-001",
+                            CenaEwidencyjna = 3500.00m,
+                            KategoriaID = 1,
+                            Nazwa = "Laptop Pro 15",
+                            StanMagazynowy = 12,
+                            VAT = 0.23m
+                        },
+                        new
+                        {
+                            SKUID = "MYSZ-002",
+                            CenaEwidencyjna = 120.00m,
+                            KategoriaID = 1,
+                            Nazwa = "Mysz Bezprzewodowa",
+                            StanMagazynowy = 45,
+                            VAT = 0.23m
+                        },
+                        new
+                        {
+                            SKUID = "PAPIER-001",
+                            CenaEwidencyjna = 20.00m,
+                            KategoriaID = 2,
+                            Nazwa = "Papier Ksero A4",
+                            StanMagazynowy = 3,
+                            VAT = 0.23m
+                        });
                 });
 
             modelBuilder.Entity("P4.Models.Zamowienie", b =>
@@ -333,7 +369,7 @@ namespace P4.Migrations
                 {
                     b.HasOne("P4.Models.Produkt", "Produkt")
                         .WithMany()
-                        .HasForeignKey("ProduktSKUID")
+                        .HasForeignKey("SKUID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

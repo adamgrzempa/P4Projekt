@@ -15,15 +15,20 @@
         </Grid>
 
         <DataGrid Grid.Row="1" ItemsSource="{Binding ListaZamowien}" 
+                  SelectedItem="{Binding WybraneZamowienie}"
                   AutoGenerateColumns="False" IsReadOnly="True" 
                   HeadersVisibility="Column" Background="White"
                   RowHeight="30" FontSize="14">
 
+            <DataGrid.InputBindings>
+                <MouseBinding MouseAction="LeftDoubleClick" Command="{Binding OtworzSzczegolyCommand}" />
+            </DataGrid.InputBindings>
+
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Nr" Binding="{Binding ZamowienieID}" Width="50" />
                 <DataGridTextColumn Header="Data Złożenia" Binding="{Binding DataZlozenia, StringFormat=dd.MM.yyyy}" Width="120" />
-                <DataGridTextColumn Header="Klient" Binding="{Binding Klient.Nazwa}" Width="*" />
-                <DataGridTextColumn Header="Pracownik" Binding="{Binding Pracownik.Nazwisko}" Width="150" />
+                <DataGridTextColumn Header="Klient" Binding="{Binding Klient.Nazwa}" SortMemberPath="Klient.Nazwa" Width="*" />
+                <DataGridTextColumn Header="Pracownik" Binding="{Binding Pracownik.Nazwisko}" SortMemberPath="Pracownik.Nazwisko" Width="150" />
                 <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120" />
                 <DataGridTextColumn Header="Wartość" Binding="{Binding WartoscCalkowita, StringFormat=c}" Width="120" />
             </DataGrid.Columns>

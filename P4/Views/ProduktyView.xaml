@@ -1,0 +1,29 @@
+﻿<UserControl x:Class="P4.Views.ProduktyView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Magazyn Produktów" FontSize="24" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+        <DataGrid Grid.Row="1" ItemsSource="{Binding ListaProduktow}" 
+                  AutoGenerateColumns="False" IsReadOnly="True" 
+                  HeadersVisibility="Column" Background="White"
+                  RowHeight="30" FontSize="14">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="SKU" Binding="{Binding SKUID}" Width="100" FontWeight="Bold" />
+                <DataGridTextColumn Header="Kategoria" Binding="{Binding Kategoria.NazwaKategorii}" SortMemberPath="Kategoria.NazwaKategorii" Width="150" />
+                <DataGridTextColumn Header="Nazwa Produktu" Binding="{Binding Nazwa}" Width="*" />
+                <DataGridTextColumn Header="Cena Netto" Binding="{Binding CenaEwidencyjna, StringFormat=c}" Width="120" />
+                <DataGridTextColumn Header="VAT" Binding="{Binding VAT, StringFormat=P0}" Width="80" />
+                <DataGridTextColumn Header="Na stanie (szt.)" Binding="{Binding StanMagazynowy}" Width="120" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

@@ -29,5 +29,19 @@ namespace P4.ViewModels
             AktualnyWidok = new ZamowieniaViewModel();
             TytulOkna = "System Obsługi Zamówień - Zamówienia";
         }
+
+        [RelayCommand]
+        private void OtworzProdukty()
+        {
+            AktualnyWidok = new ProduktyViewModel();
+            TytulOkna = "System Obsługi Zamówień - Magazyn";
+        }
+
+        [RelayCommand]
+        private void OtworzKlienci()
+        {
+            AktualnyWidok = new KlienciViewModel();
+            TytulOkna = "System Obsługi Zamówień - Klienci";
+        }
     }
 }

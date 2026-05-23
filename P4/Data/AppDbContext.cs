@@ -39,6 +39,17 @@ namespace P4.Data
                 new Zamowienie { ZamowienieID = 1, KlientID = 1, PracownikID = 1, DataZlozenia = new System.DateTime(2023, 10, 1), Status = "Zakończone", WartoscCalkowita = 4500.50m },
                 new Zamowienie { ZamowienieID = 2, KlientID = 2, PracownikID = 1, DataZlozenia = new System.DateTime(2023, 10, 5), Status = "W trakcie realizacji", WartoscCalkowita = 125.00m }
             );
+
+            modelBuilder.Entity<Kategoria>().HasData(
+                new Kategoria { KategoriaID = 1, NazwaKategorii = "Elektronika" },
+                new Kategoria { KategoriaID = 2, NazwaKategorii = "Akcesoria Biurowe" }
+            );
+
+            modelBuilder.Entity<Produkt>().HasData(
+                new Produkt { SKUID = "LAP-001", KategoriaID = 1, Nazwa = "Laptop Pro 15", CenaEwidencyjna = 3500.00m, VAT = 0.23m, StanMagazynowy = 12 },
+                new Produkt { SKUID = "MYSZ-002", KategoriaID = 1, Nazwa = "Mysz Bezprzewodowa", CenaEwidencyjna = 120.00m, VAT = 0.23m, StanMagazynowy = 45 },
+                new Produkt { SKUID = "PAPIER-001", KategoriaID = 2, Nazwa = "Papier Ksero A4", CenaEwidencyjna = 20.00m, VAT = 0.23m, StanMagazynowy = 3 }
+            );
         }
     }
 }

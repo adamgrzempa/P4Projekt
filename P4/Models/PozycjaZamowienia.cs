@@ -9,13 +9,12 @@ namespace P4.Models
         public int ZamowienieID { get; set; }
         public Zamowienie Zamowienie { get; set; }
 
-        [MaxLength(50)]
         public string SKUID { get; set; }
+
+        [ForeignKey("SKUID")] 
         public Produkt Produkt { get; set; }
 
-        public int IloscSprzedana { get; set; }
-
-        [Column(TypeName = "decimal(10,2)")]
-        public decimal CenaSprzedazy { get; set; }
+        public int Ilosc { get; set; }
+        public decimal CenaJednostkowa { get; set; }
     }
 }

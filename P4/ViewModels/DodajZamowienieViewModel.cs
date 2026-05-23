@@ -57,6 +57,7 @@ namespace P4.ViewModels
             db.Zamowienia.Add(noweZamowienie);
             db.SaveChanges();
 
+            MessageBox.Show("Zamówienie zostało pomyślnie zapisane!", "Sukces", MessageBoxButton.OK, MessageBoxImage.Information);
             ZamknijOkno?.Invoke();
         }
     }

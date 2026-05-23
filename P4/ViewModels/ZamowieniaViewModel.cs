@@ -25,10 +25,25 @@ namespace P4.ViewModels
                 var zamowieniaZBazy = db.Zamowienia
                     .Include(z => z.Klient)
                     .Include(z => z.Pracownik)
+                    .OrderByDescending(z => z.DataZlozenia)
                     .ToList();
 
                 ListaZamowien = new ObservableCollection<Zamowienie>(zamowieniaZBazy);
             }
+        }
+
+        [ObservableProperty]
+        private Zamowienie _wybraneZamowienie;
+
+        [RelayCommand]
+        private void OtworzSzczegoly()
+        {
+            if (WybraneZamowienie == null) return;
+
+            var okno = new Views.SzczegolyZamowieniaWindow(WybraneZamowienie.ZamowienieID);
+            okno.ShowDialog();
+
+            LadujZamowienia();
         }
 
         [RelayCommand]

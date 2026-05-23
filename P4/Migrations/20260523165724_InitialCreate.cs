@@ -144,17 +144,16 @@ namespace P4.Migrations
                 columns: table => new
                 {
                     ZamowienieID = table.Column<int>(type: "int", nullable: false),
-                    SKUID = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    ProduktSKUID = table.Column<string>(type: "nvarchar(50)", nullable: false),
-                    IloscSprzedana = table.Column<int>(type: "int", nullable: false),
-                    CenaSprzedazy = table.Column<decimal>(type: "decimal(10,2)", nullable: false)
+                    SKUID = table.Column<string>(type: "nvarchar(50)", nullable: false),
+                    Ilosc = table.Column<int>(type: "int", nullable: false),
+                    CenaJednostkowa = table.Column<decimal>(type: "decimal(18,2)", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_PozycjeZamowienia", x => new { x.ZamowienieID, x.SKUID });
                     table.ForeignKey(
-                        name: "FK_PozycjeZamowienia_Produkty_ProduktSKUID",
-                        column: x => x.ProduktSKUID,
+                        name: "FK_PozycjeZamowienia_Produkty_SKUID",
+                        column: x => x.SKUID,
                         principalTable: "Produkty",
                         principalColumn: "SKUID",
                         onDelete: ReferentialAction.Cascade);
@@ -164,6 +163,15 @@ namespace P4.Migrations
                         principalTable: "Zamowienia",
                         principalColumn: "ZamowienieID",
                         onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.InsertData(
+                table: "Kategorie",
+                columns: new[] { "KategoriaID", "NazwaKategorii" },
+                values: new object[,]
+                {
+                    { 1, "Elektronika" },
+                    { 2, "Akcesoria Biurowe" }
                 });
 
             migrationBuilder.InsertData(
@@ -181,6 +189,16 @@ namespace P4.Migrations
                 values: new object[] { 1, new DateTime(2022, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), "Anna", "Nowak", "Specjalista ds. Sprzedaży", "Aktywny", "555666777" });
 
             migrationBuilder.InsertData(
+                table: "Produkty",
+                columns: new[] { "SKUID", "CenaEwidencyjna", "KategoriaID", "Nazwa", "StanMagazynowy", "VAT" },
+                values: new object[,]
+                {
+                    { "LAP-001", 3500.00m, 1, "Laptop Pro 15", 12, 0.23m },
+                    { "MYSZ-002", 120.00m, 1, "Mysz Bezprzewodowa", 45, 0.23m },
+                    { "PAPIER-001", 20.00m, 2, "Papier Ksero A4", 3, 0.23m }
+                });
+
+            migrationBuilder.InsertData(
                 table: "Zamowienia",
                 columns: new[] { "ZamowienieID", "DataRealizacji", "DataZlozenia", "KlientID", "PracownikID", "Status", "WartoscCalkowita" },
                 values: new object[,]
@@ -195,9 +213,9 @@ namespace P4.Migrations
                 column: "ZamowienieID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_PozycjeZamowienia_ProduktSKUID",
+                name: "IX_PozycjeZamowienia_SKUID",
                 table: "PozycjeZamowienia",
-                column: "ProduktSKUID");
+                column: "SKUID");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Produkty_KategoriaID",

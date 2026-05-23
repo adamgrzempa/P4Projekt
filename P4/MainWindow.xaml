@@ -7,7 +7,9 @@
         xmlns:views="clr-namespace:P4.Views"
         xmlns:viewmodels="clr-namespace:P4.ViewModels"
         mc:Ignorable="d"
-        Title="{Binding TytulOkna}" Height="600" Width="900"
+        Title="{Binding TytulOkna}" 
+        Height="768" 
+        Width="1200"
         WindowStartupLocation="CenterScreen">
     
     <Window.Resources>
@@ -16,6 +18,12 @@
         </DataTemplate>
         <DataTemplate DataType="{x:Type viewmodels:ZamowieniaViewModel}">
             <views:ZamowieniaView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:ProduktyViewModel}">
+            <views:ProduktyView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:KlienciViewModel}">
+            <views:KlienciView />
         </DataTemplate>
     </Window.Resources>
     
@@ -31,8 +39,8 @@
 
             <Button Content="Dashboard" Command="{Binding OtworzDashboardCommand}" Margin="10,5" Height="40" FontSize="14"/>
             <Button Content="Zamówienia" Command="{Binding OtworzZamowieniaCommand}" Margin="10,5" Height="40" FontSize="14"/>
-            <Button Content="Klienci" Margin="10,5" Height="40" FontSize="14"/>
-            <Button Content="Produkty" Margin="10,5" Height="40" FontSize="14"/>
+            <Button Content="Klienci" Command="{Binding OtworzKlienciCommand}" Margin="10,5" Height="40" FontSize="14"/>
+            <Button Content="Produkty" Command="{Binding OtworzProduktyCommand}" Margin="10,5" Height="40" FontSize="14"/>
         </StackPanel>
 
         <Grid Grid.Column="1" Background="#ECF0F1">

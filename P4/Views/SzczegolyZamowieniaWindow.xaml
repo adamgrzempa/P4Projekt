@@ -1,0 +1,43 @@
+﻿<Window x:Class="P4.Views.SzczegolyZamowieniaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Szczegóły Zamówienia (Koszyk)" Height="500" Width="700" 
+        WindowStartupLocation="CenterScreen" Background="#ECF0F1">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="{Binding AktualneZamowienie.Klient.Nazwa, StringFormat='Klient: \{0\}'}" FontSize="22" FontWeight="Bold" Foreground="#2C3E50"/>
+            <TextBlock Text="{Binding AktualneZamowienie.DataZlozenia, StringFormat='Data zamówienia: \{0:dd.MM.yyyy\}'}" FontSize="14" Foreground="Gray"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,20">
+            <TextBlock Text="Wybierz towar z magazynu:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,10,0"/>
+            <ComboBox ItemsSource="{Binding DostepneProdukty}" SelectedItem="{Binding WybranyProdukt}" DisplayMemberPath="Nazwa" Width="200" Margin="0,0,15,0" Height="25"/>
+
+            <TextBlock Text="Ilość sztuk:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,10,0"/>
+            <TextBox Text="{Binding Ilosc}" Width="50" Margin="0,0,15,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+
+            <Button Content="+ Dodaj do zamówienia" Command="{Binding DodajPozycjeCommand}" Background="#2ECC71" Foreground="White" FontWeight="Bold" Padding="15,5" Cursor="Hand"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="2" ItemsSource="{Binding Pozycje}" AutoGenerateColumns="False" IsReadOnly="True" Background="White" RowHeight="30">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="SKU" Binding="{Binding SKUID}" Width="100"/>
+                <DataGridTextColumn Header="Nazwa Produktu" Binding="{Binding Produkt.Nazwa}" Width="*"/>
+                <DataGridTextColumn Header="Ilość (szt.)" Binding="{Binding Ilosc}" Width="100"/>
+                <DataGridTextColumn Header="Cena Jednostkowa" Binding="{Binding CenaJednostkowa, StringFormat=c}" Width="140"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <TextBlock Text="{Binding AktualneZamowienie.WartoscCalkowita, StringFormat='Suma zamówienia: \{0:c\}'}" FontSize="24" FontWeight="Bold" Foreground="#E74C3C"/>
+        </StackPanel>
+    </Grid>
+</Window>
