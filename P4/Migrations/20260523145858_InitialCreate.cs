@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
+#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+
 namespace P4.Migrations
 {
     /// <inheritdoc />
@@ -162,6 +164,29 @@ namespace P4.Migrations
                         principalTable: "Zamowienia",
                         principalColumn: "ZamowienieID",
                         onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.InsertData(
+                table: "Klienci",
+                columns: new[] { "KlientID", "Email", "Kod", "Kraj", "Miasto", "NIP_PESEL", "Nazwa", "Telefon", "Ulica" },
+                values: new object[,]
+                {
+                    { 1, "biuro@xyz.pl", "00-111", "Polska", "Warszawa", "1234567890", "Firma XYZ Sp. z o.o.", "111222333", "Długa 5" },
+                    { 2, "jan@kowalski.pl", "30-222", "Polska", "Kraków", "9876543210", "Jan Kowalski", "999888777", "Prosta 12" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Pracownicy",
+                columns: new[] { "PracownikID", "DataZatrudnienia", "Imie", "Nazwisko", "Stanowisko", "Status", "Telefon" },
+                values: new object[] { 1, new DateTime(2022, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), "Anna", "Nowak", "Specjalista ds. Sprzedaży", "Aktywny", "555666777" });
+
+            migrationBuilder.InsertData(
+                table: "Zamowienia",
+                columns: new[] { "ZamowienieID", "DataRealizacji", "DataZlozenia", "KlientID", "PracownikID", "Status", "WartoscCalkowita" },
+                values: new object[,]
+                {
+                    { 1, null, new DateTime(2023, 10, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 1, 1, "Zakończone", 4500.50m },
+                    { 2, null, new DateTime(2023, 10, 5, 0, 0, 0, 0, DateTimeKind.Unspecified), 2, 1, "W trakcie realizacji", 125.00m }
                 });
 
             migrationBuilder.CreateIndex(

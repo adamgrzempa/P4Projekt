@@ -124,6 +124,32 @@ namespace P4.Migrations
                     b.HasKey("KlientID");
 
                     b.ToTable("Klienci");
+
+                    b.HasData(
+                        new
+                        {
+                            KlientID = 1,
+                            Email = "biuro@xyz.pl",
+                            Kod = "00-111",
+                            Kraj = "Polska",
+                            Miasto = "Warszawa",
+                            NIP_PESEL = "1234567890",
+                            Nazwa = "Firma XYZ Sp. z o.o.",
+                            Telefon = "111222333",
+                            Ulica = "Długa 5"
+                        },
+                        new
+                        {
+                            KlientID = 2,
+                            Email = "jan@kowalski.pl",
+                            Kod = "30-222",
+                            Kraj = "Polska",
+                            Miasto = "Kraków",
+                            NIP_PESEL = "9876543210",
+                            Nazwa = "Jan Kowalski",
+                            Telefon = "999888777",
+                            Ulica = "Prosta 12"
+                        });
                 });
 
             modelBuilder.Entity("P4.Models.PozycjaZamowienia", b =>
@@ -191,6 +217,18 @@ namespace P4.Migrations
                     b.HasKey("PracownikID");
 
                     b.ToTable("Pracownicy");
+
+                    b.HasData(
+                        new
+                        {
+                            PracownikID = 1,
+                            DataZatrudnienia = new DateTime(2022, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Imie = "Anna",
+                            Nazwisko = "Nowak",
+                            Stanowisko = "Specjalista ds. Sprzedaży",
+                            Status = "Aktywny",
+                            Telefon = "555666777"
+                        });
                 });
 
             modelBuilder.Entity("P4.Models.Produkt", b =>
@@ -258,6 +296,26 @@ namespace P4.Migrations
                     b.HasIndex("PracownikID");
 
                     b.ToTable("Zamowienia");
+
+                    b.HasData(
+                        new
+                        {
+                            ZamowienieID = 1,
+                            DataZlozenia = new DateTime(2023, 10, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            KlientID = 1,
+                            PracownikID = 1,
+                            Status = "Zakończone",
+                            WartoscCalkowita = 4500.50m
+                        },
+                        new
+                        {
+                            ZamowienieID = 2,
+                            DataZlozenia = new DateTime(2023, 10, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            KlientID = 2,
+                            PracownikID = 1,
+                            Status = "W trakcie realizacji",
+                            WartoscCalkowita = 125.00m
+                        });
                 });
 
             modelBuilder.Entity("P4.Models.Faktura", b =>

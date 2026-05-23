@@ -1,0 +1,19 @@
+﻿<Window x:Class="P4.Views.DodajZamowienieWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Utwórz nowe zamówienie" Height="350" Width="400" 
+        WindowStartupLocation="CenterScreen" Background="#ECF0F1">
+
+    <StackPanel Margin="20">
+        <TextBlock Text="Wybierz Klienta:" FontWeight="Bold" Margin="0,0,0,5" Foreground="#2C3E50"/>
+        <ComboBox ItemsSource="{Binding Klienci}" SelectedItem="{Binding WybranyKlient}" DisplayMemberPath="Nazwa" Margin="0,0,0,15" Height="25"/>
+
+        <TextBlock Text="Wybierz Pracownika:" FontWeight="Bold" Margin="0,0,0,5" Foreground="#2C3E50"/>
+        <ComboBox ItemsSource="{Binding Pracownicy}" SelectedItem="{Binding WybranyPracownik}" DisplayMemberPath="Nazwisko" Margin="0,0,0,15" Height="25"/>
+
+        <TextBlock Text="Wartość całkowita (zł):" FontWeight="Bold" Margin="0,0,0,5" Foreground="#2C3E50"/>
+        <TextBox Text="{Binding Wartosc}" Margin="0,0,0,25" Height="25" Padding="2"/>
+
+        <Button Content="Zapisz Zamówienie" Command="{Binding ZapiszCommand}" Height="40" Background="#2ECC71" Foreground="White" FontSize="16" FontWeight="Bold" Cursor="Hand"/>
+    </StackPanel>
+</Window>

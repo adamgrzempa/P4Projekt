@@ -1,9 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Microsoft.EntityFrameworkCore;
+using P4.Data;
+using P4.Models;
 using System.Collections.ObjectModel;
 using System.Linq;
-using Microsoft.EntityFrameworkCore;
-using P4.Models;
-using P4.Data;
 
 namespace P4.ViewModels
 {
@@ -28,6 +29,16 @@ namespace P4.ViewModels
 
                 ListaZamowien = new ObservableCollection<Zamowienie>(zamowieniaZBazy);
             }
+        }
+
+        [RelayCommand]
+        private void OtworzFormularz()
+        {
+            var okno = new Views.DodajZamowienieWindow();
+
+            okno.ShowDialog();
+
+            LadujZamowienia();
         }
     }
 }
