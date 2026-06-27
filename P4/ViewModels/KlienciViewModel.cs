@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using P4.Data;
 using P4.Models;
 using System.Collections.ObjectModel;
@@ -25,6 +26,15 @@ namespace P4.ViewModels
                 .ToList();
 
             ListaKlientow = new ObservableCollection<Klient>(klienciZBazy);
+        }
+
+        [RelayCommand]
+        private void OtworzFormularz()
+        {
+            var okno = new Views.DodajKlientaWindow();
+            okno.ShowDialog();
+
+            LadujKlientow();
         }
     }
 }

@@ -1,0 +1,34 @@
+﻿<Window x:Class="P4.Views.DodajKlientaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dodaj nowego klienta" Height="600" Width="400" 
+        WindowStartupLocation="CenterScreen" Background="#ECF0F1">
+
+    <StackPanel Margin="20">
+        <TextBlock Text="Nazwa / Imię i Nazwisko:" FontWeight="Bold" Margin="0,0,0,5" Foreground="#2C3E50"/>
+        <TextBox Text="{Binding Nazwa}" Margin="0,0,0,10" Height="25" Padding="2"/>
+
+        <TextBlock Text="NIP / PESEL:" FontWeight="Bold" Margin="0,0,0,5" Foreground="#2C3E50"/>
+        <TextBox Text="{Binding NipPesel}" Margin="0,0,0,10" Height="25" Padding="2"/>
+
+        <TextBlock Text="Kod pocztowy:" FontWeight="Bold" Margin="0,0,0,5" Foreground="#2C3E50"/>
+        <TextBox Text="{Binding Kod}" Margin="0,0,0,10" Height="25" Padding="2"/>
+
+        <TextBlock Text="Miasto:" FontWeight="Bold" Margin="0,0,0,5" Foreground="#2C3E50"/>
+        <TextBox Text="{Binding Miasto}" Margin="0,0,0,10" Height="25" Padding="2"/>
+
+        <TextBlock Text="Kraj:" FontWeight="Bold" Margin="0,0,0,5" Foreground="#2C3E50"/>
+        <TextBox Text="{Binding Kraj}" Margin="0,0,0,10" Height="25" Padding="2"/>
+
+        <TextBlock Text="Ulica i numer:" FontWeight="Bold" Margin="0,0,0,5" Foreground="#2C3E50"/>
+        <TextBox Text="{Binding Ulica}" Margin="0,0,0,10" Height="25" Padding="2"/>
+
+        <TextBlock Text="Telefon:" FontWeight="Bold" Margin="0,0,0,5" Foreground="#2C3E50"/>
+        <TextBox Text="{Binding Telefon}" Margin="0,0,0,10" Height="25" Padding="2"/>
+
+        <TextBlock Text="E-mail:" FontWeight="Bold" Margin="0,0,0,5" Foreground="#2C3E50"/>
+        <TextBox Text="{Binding Email}" Margin="0,0,0,20" Height="25" Padding="2"/>
+
+        <Button Content="Zapisz Klienta" Command="{Binding ZapiszCommand}" Height="40" Background="#3498DB" Foreground="White" FontSize="16" FontWeight="Bold" Cursor="Hand"/>
+    </StackPanel>
+</Window>
