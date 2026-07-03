@@ -5,6 +5,7 @@ namespace P4.Data
 {
     public class AppDbContext : DbContext
     {
+        public DbSet<Uzytkownik> Uzytkownicy { get; set; }
         public DbSet<Klient> Klienci { get; set; }
         public DbSet<Pracownik> Pracownicy { get; set; }
         public DbSet<Kategoria> Kategorie { get; set; }
@@ -49,6 +50,18 @@ namespace P4.Data
                 new Produkt { SKUID = "LAP-001", KategoriaID = 1, Nazwa = "Laptop Pro 15", CenaEwidencyjna = 3500.00m, VAT = 0.23m, StanMagazynowy = 12 },
                 new Produkt { SKUID = "MYSZ-002", KategoriaID = 1, Nazwa = "Mysz Bezprzewodowa", CenaEwidencyjna = 120.00m, VAT = 0.23m, StanMagazynowy = 45 },
                 new Produkt { SKUID = "PAPIER-001", KategoriaID = 2, Nazwa = "Papier Ksero A4", CenaEwidencyjna = 20.00m, VAT = 0.23m, StanMagazynowy = 3 }
+            );
+
+            modelBuilder.Entity<Uzytkownik>().HasData(
+                new Uzytkownik
+                {
+                    UzytkownikID = 1,
+                    Login = "admin",
+                    // SHA256 dla "admin"
+                    HasloHash = "8C6976E5B5410415BDE908BD4DEE15DFB167A9C873FC4BB8A81F6F2AB448A918",
+                    Imie = "Jan",
+                    Nazwisko = "Kowalski"
+                }
             );
         }
     }

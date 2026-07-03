@@ -297,6 +297,45 @@ namespace P4.Migrations
                         });
                 });
 
+            modelBuilder.Entity("P4.Models.Uzytkownik", b =>
+                {
+                    b.Property<int>("UzytkownikID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UzytkownikID"));
+
+                    b.Property<string>("HasloHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Imie")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Login")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Nazwisko")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UzytkownikID");
+
+                    b.ToTable("Uzytkownicy");
+
+                    b.HasData(
+                        new
+                        {
+                            UzytkownikID = 1,
+                            HasloHash = "8C6976E5B5410415BDE908BD4DEE15DFB167A9C873FC4BB8A81F6F2AB448A918",
+                            Imie = "Jan",
+                            Login = "admin",
+                            Nazwisko = "Kowalski"
+                        });
+                });
+
             modelBuilder.Entity("P4.Models.Zamowienie", b =>
                 {
                     b.Property<int>("ZamowienieID")
